@@ -4,10 +4,6 @@ project(hello-world LANGUAGES CXX)
 # ==============================================================================
 # CXX standard and compiler flag configurations
 # ==============================================================================
-set(CMAKE_CXX_STANDARD 11)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF) 
-
 # Define standard build type if not set and save into CMakeCache 
 if(NOT CMAKE_BUILD_TYPE)
 	set(CMAKE_BUILD_TYPE Debug CACHE STRING "Define CMAKE_BUILD_TYPE: Debug|Release" FORCE)
@@ -15,10 +11,14 @@ endif()
 
 # Set compiler flags for specific toolchains
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    add_compile_options(-pedantic -Wall -Wextra)
+    add_compile_options(-Wall -Wextra -pedantic)
 elseif(MSVC)
     add_compile_options(/W4)
 endif()
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF) 
 
 # ==============================================================================
 # Executable target, sources and compile directives
@@ -55,25 +55,25 @@ target_compile_definitions(exec PRIVATE
 # ==============================================================================
 
 #set(LIB_SOURCE_DIR 
-#	"${PROJECT_SOURCE_DIR}/lib/src"
+#	"${PROJECT_SOURCE_DIR}/deps/libx/src"
 #)
 
 #set(LIB_SOURCES
-#	"${LIB_SOURCE_DIR}/minhalib.cpp"
+#	"${LIB_SOURCE_DIR}/libx.cpp"
 #)
 
 #set(LIB_INCLUDE_DIR 
-#	"${PROJECT_SOURCE_DIR}/lib/include"
+#	"${PROJECT_SOURCE_DIR}/deps/libx/include"
 #)
 
 #set(LIB_INCLUDES
-#	"${LIB_INCLUDE_DIR}/minhalib.h"
+#	"${LIB_INCLUDE_DIR}/libx.h"
 #)
 
 #build my own library
-#add_library(minhalib STATIC "${LIB_SOURCES}" "${LIB_INCLUDES}")
+#add_library(libx STATIC "${LIB_SOURCES}" "${LIB_INCLUDES}")
 
-#target_include_directories(minhalib PUBLIC "${LIB_INCLUDE_DIR}")
+#target_include_directories(libx PUBLIC "${LIB_INCLUDE_DIR}")
 
 #find 3rd party libraries
 #find_package(Threads REQUIRED)
@@ -87,7 +87,7 @@ target_compile_definitions(exec PRIVATE
 # Final linkage and output generation
 # ==============================================================================
 target_link_libraries(exec 
-	#PRIVATE minhalib 
+	#PRIVATE libx 
 	#Threads::Threads 
 	#lib_json
 )
